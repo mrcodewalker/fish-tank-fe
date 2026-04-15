@@ -1,0 +1,652 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-3 sm:p-4 md:p-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Header with Animation -->
+    <div class="mb-4 sm:mb-6 md:mb-8 animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-2">
+        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-gradient-to-br from-blue-600 to-indigo-600 p-2 sm:p-3 rounded-xl shadow-lg">
+          <i class="pi pi-th-large text-white text-xl sm:text-2xl md:text-3xl"></i>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+            Dashboard Quản Lý Bể Cá
+          </h1>
+          <p class="text-gray-600 mt-1 text-xs sm:text-sm">Hệ thống giám sát thông minh - Theo dõi nhiệt độ, mực nước và chất lượng nước</p>
+          </div>
+        </div>
+        <!-- Real-time Clock -->
+        <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-4 md:p-6 border border-indigo-200 transform transition-all duration-300 hover:scale-105 w-full sm:w-auto">
+          <div class="flex flex-col items-center">
+            <div class="flex items-center gap-2 mb-1 sm:mb-2">
+              <i class="pi pi-clock text-white text-sm sm:text-lg md:text-xl"></i>
+              <span class="text-white text-xs sm:text-sm font-semibold">Thời gian hiện tại</span>
+            </div>
+            <div class="text-white text-sm sm:text-lg md:text-xl lg:text-2xl font-bold font-mono tracking-wider text-center">
+              {{ currentDateTime }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Values Cards with Hover Effects -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6 mb-4 sm:mb-6 md:mb-8">
+      <!-- Temperature Card -->
+      <div class="bg-gradient-to-br from-white to-red-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 border-l-4 border-red-500 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <p class="text-gray-500 text-xs sm:text-sm font-medium mb-1">Nhiệt độ hiện tại</p>
+            <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-red-600 mt-1 sm:mt-2">{{ currentTemperature | number:'1.2-2' }}°C</p>
+            <div class="mt-1 sm:mt-2 flex items-center gap-1">
+              <i class="pi pi-arrow-up text-red-500 text-xs"></i>
+              <span class="text-xs text-gray-500">Cập nhật mỗi 2 giây</span>
+            </div>
+          </div>
+          <div class="bg-gradient-to-br from-red-100 to-red-200 p-3 sm:p-4 md:p-5 rounded-full shadow-lg flex-shrink-0">
+            <i class="pi pi-sun text-red-600 text-xl sm:text-2xl md:text-3xl animate-pulse"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Level Card -->
+      <div class="bg-gradient-to-br from-white to-blue-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 border-l-4 border-blue-500 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <p class="text-gray-500 text-xs sm:text-sm font-medium mb-1">Mực nước hiện tại</p>
+            <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-600 mt-1 sm:mt-2">{{ currentWaterLevel | number:'1.2-2' }} cm</p>
+            <div class="mt-1 sm:mt-2 flex items-center gap-1">
+              <i class="pi pi-chart-line text-blue-500 text-xs"></i>
+              <span class="text-xs text-gray-500">Theo dõi liên tục</span>
+            </div>
+          </div>
+          <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-3 sm:p-4 md:p-5 rounded-full shadow-lg flex-shrink-0">
+            <i class="pi pi-chart-line text-blue-600 text-xl sm:text-2xl md:text-3xl"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Quality Card -->
+      <div class="bg-gradient-to-br from-white to-green-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 border-l-4 border-green-500 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl sm:col-span-2 md:col-span-1">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <p class="text-gray-500 text-xs sm:text-sm font-medium mb-1">Chất lượng nước</p>
+            <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-green-600 mt-1 sm:mt-2">{{ currentWaterQuality | number:'1.2-2' }} ppm</p>
+            <div class="mt-1 sm:mt-2 flex items-center gap-1">
+              <i class="pi pi-check-circle text-green-500 text-xs"></i>
+              <span class="text-xs text-gray-500">Đang kiểm tra</span>
+            </div>
+          </div>
+          <div class="bg-gradient-to-br from-green-100 to-green-200 p-3 sm:p-4 md:p-5 rounded-full shadow-lg flex-shrink-0">
+            <i class="pi pi-check-circle text-green-600 text-xl sm:text-2xl md:text-3xl"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overall Assessment Section -->
+    <div class="bg-gradient-to-br from-white to-indigo-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 mb-4 sm:mb-6 md:mb-8 border border-gray-100">
+      <div class="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+        <div class="bg-gradient-to-br from-indigo-500 to-purple-500 p-2 sm:p-3 rounded-xl shadow-lg">
+          <i class="pi pi-chart-pie text-white text-xl sm:text-2xl"></i>
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Đánh giá Tổng quan</h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1">Phân tích và đánh giá tình trạng tổng thể của bể cá</p>
+        </div>
+      </div>
+      
+      <!-- Overall Status Card -->
+      <div class="mb-4 sm:mb-6 p-4 sm:p-5 md:p-6 rounded-xl border-l-4 shadow-lg" [ngClass]="getStatusColor(overallAssessment.status)">
+        <div class="flex items-start gap-2 sm:gap-3 md:gap-4">
+          <div class="flex-shrink-0">
+            <i [class]="'pi ' + getStatusIcon(overallAssessment.status) + ' text-xl sm:text-2xl md:text-3xl'"></i>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-base sm:text-lg md:text-xl font-bold mb-1 sm:mb-2">Tình trạng: 
+              <span *ngIf="overallAssessment.status === 'excellent'">Tuyệt vời</span>
+              <span *ngIf="overallAssessment.status === 'good'">Tốt</span>
+              <span *ngIf="overallAssessment.status === 'warning'">Cảnh báo</span>
+              <span *ngIf="overallAssessment.status === 'critical'">Nguy hiểm</span>
+            </h3>
+            <p class="text-sm sm:text-base font-medium">{{ overallAssessment.message }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Assessment -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+        <div *ngFor="let detail of overallAssessment.details" 
+             class="p-3 sm:p-4 rounded-xl border-l-4 shadow-md bg-white" 
+             [ngClass]="getStatusColor(detail.status)">
+          <div class="flex items-center gap-2 sm:gap-3 mb-2">
+            <i [class]="'pi ' + detail.icon + ' text-lg sm:text-xl'"></i>
+            <h4 class="font-bold text-base sm:text-lg">{{ detail.label }}</h4>
+          </div>
+          <p class="text-xs sm:text-sm mt-1 sm:mt-2">{{ detail.message }}</p>
+          <div class="mt-2 sm:mt-3 flex items-center gap-2">
+            <span class="text-xs font-semibold px-2 py-1 rounded-full"
+                  [ngClass]="{
+                    'bg-green-100 text-green-700': detail.status === 'excellent',
+                    'bg-blue-100 text-blue-700': detail.status === 'good',
+                    'bg-yellow-100 text-yellow-700': detail.status === 'warning',
+                    'bg-red-100 text-red-700': detail.status === 'critical'
+                  }">
+              <span *ngIf="detail.status === 'excellent'">Tuyệt vời</span>
+              <span *ngIf="detail.status === 'good'">Tốt</span>
+              <span *ngIf="detail.status === 'warning'">Cảnh báo</span>
+              <span *ngIf="detail.status === 'critical'">Nguy hiểm</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Section with Enhanced Styling -->
+    <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 mb-4 sm:mb-6 md:mb-8 border border-gray-100">
+      <div class="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+        <div class="bg-gradient-to-br from-blue-500 to-indigo-500 p-2 rounded-lg">
+          <i class="pi pi-filter text-white text-lg sm:text-xl"></i>
+        </div>
+        <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Bộ lọc dữ liệu</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+            <i class="pi pi-calendar text-blue-600"></i>
+            <span>Từ ngày</span>
+          </label>
+          <p-calendar 
+            [(ngModel)]="startDate" 
+            [showIcon]="true"
+            dateFormat="dd/mm/yy"
+            placeholder="Chọn ngày bắt đầu"
+            [showButtonBar]="true"
+            styleClass="w-full"
+            inputStyleClass="w-full border-2 border-gray-200 rounded-lg hover:border-blue-400 transition-colors"
+          ></p-calendar>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+            <i class="pi pi-calendar text-blue-600"></i>
+            <span>Đến ngày</span>
+          </label>
+          <p-calendar 
+            [(ngModel)]="endDate" 
+            [showIcon]="true"
+            dateFormat="dd/mm/yy"
+            placeholder="Chọn ngày kết thúc"
+            [showButtonBar]="true"
+            styleClass="w-full"
+            inputStyleClass="w-full border-2 border-gray-200 rounded-lg hover:border-blue-400 transition-colors"
+          ></p-calendar>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2 flex items-center gap-2">
+            <i class="pi pi-clock text-blue-600"></i>
+            <span>Số giờ trước</span>
+          </label>
+          <p-inputNumber 
+            [(ngModel)]="hoursAgo" 
+            placeholder="Ví dụ: 24"
+            [showButtons]="true"
+            [min]="1"
+            styleClass="w-full"
+            inputStyleClass="w-full border-2 border-gray-200 rounded-lg hover:border-blue-400 transition-colors"
+          ></p-inputNumber>
+        </div>
+        <div class="flex items-end gap-2 sm:col-span-2 md:col-span-1">
+          <p-button 
+            label="Tìm kiếm" 
+            icon="pi pi-search"
+            (onClick)="onSearch()"
+            styleClass="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 border-0 shadow-lg hover:shadow-xl transition-all text-xs sm:text-sm"
+          ></p-button>
+          <p-button 
+            label="Xóa" 
+            icon="pi pi-times"
+            severity="secondary"
+            (onClick)="onClear()"
+            styleClass="flex-1 shadow-lg hover:shadow-xl transition-all text-xs sm:text-sm"
+          ></p-button>
+        </div>
+      </div>
+    </div>
+    <div class="bg-gradient-to-br from-white via-purple-50 to-pink-50 rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 md:p-8 mb-4 sm:mb-6 md:mb-8 border-2 border-purple-200 transform transition-all duration-300 hover:shadow-3xl">
+        <div class="flex items-center gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6 md:mb-8">
+          <div class="bg-gradient-to-br from-purple-500 via-pink-500 to-orange-500 p-2 sm:p-3 md:p-4 rounded-xl sm:rounded-2xl shadow-xl transform rotate-3 hover:rotate-0 transition-transform duration-300 flex-shrink-0">
+            <i class="pi pi-cog text-white text-xl sm:text-2xl md:text-3xl animate-spin-slow"></i>
+          </div>
+          <div>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+              Điều khiển Hệ thống
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">Quản lý và điều khiển các thiết bị trong bể cá thông minh</p>
+          </div>
+        </div>
+  
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
+          <!-- Oxygen System Control - Enhanced -->
+          <div class="group bg-gradient-to-br from-white to-cyan-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 border-l-4 border-cyan-500 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:border-cyan-600 flex flex-col">
+            <div class="flex items-center gap-2 sm:gap-3 md:gap-4 mb-3 sm:mb-4">
+              <div class="bg-gradient-to-br from-cyan-400 to-cyan-600 p-2 sm:p-3 md:p-4 rounded-xl shadow-lg transition-transform duration-300 flex-shrink-0" 
+                   [class.animate-pulse]="oxygenStatus?.isOn">
+                <i class="pi pi-bolt text-white text-lg sm:text-xl md:text-2xl"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold text-gray-800 mb-1">Hệ thống Sục Oxy</h3>
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 rounded-full flex-shrink-0" 
+                       [class.bg-green-500]="oxygenStatus?.isOn"
+                       [class.bg-gray-400]="!oxygenStatus?.isOn"
+                       [class.animate-pulse]="oxygenStatus?.isOn"></div>
+                  <p class="text-xs sm:text-sm font-semibold truncate" 
+                     [class.text-green-600]="oxygenStatus?.isOn"
+                     [class.text-gray-500]="!oxygenStatus?.isOn">
+                    {{ oxygenStatus?.isOn ? 'Đang hoạt động' : 'Đã tắt' }}
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Switch Toggle -->
+            <div class="flex-1 flex items-center justify-center my-4 sm:my-5 md:my-6" *ngIf="oxygenStatus">
+              <div class="flex flex-col items-center gap-2 sm:gap-3">
+                <div (click)="toggleOxygen($event)" class="switch-wrapper">
+                  <p-inputSwitch 
+                    [ngModel]="oxygenDisplayState"
+                    styleClass="scale-125 sm:scale-150"
+                  ></p-inputSwitch>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold" 
+                   [class.text-green-600]="oxygenDisplayState"
+                   [class.text-gray-500]="!oxygenDisplayState">
+                  {{ oxygenDisplayState ? 'BẬT' : 'TẮT' }}
+                </p>
+              </div>
+            </div>
+            
+            <div class="mt-auto p-2 sm:p-3 bg-white/60 rounded-lg backdrop-blur-sm" *ngIf="oxygenStatus && oxygenStatus.updatedAt">
+              <p class="text-xs text-gray-600 flex items-center gap-2">
+                <i class="pi pi-clock text-gray-400"></i>
+                <span class="truncate">Cập nhật: {{ formatDate(oxygenStatus.updatedAt) }}</span>
+              </p>
+            </div>
+          </div>
+  
+          <!-- Water Drainage Control - Enhanced -->
+          <div class="group bg-gradient-to-br from-white to-blue-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 border-l-4 border-blue-500 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:border-blue-600 flex flex-col">
+            <div class="flex items-center gap-2 sm:gap-3 md:gap-4 mb-3 sm:mb-4">
+              <div class="bg-gradient-to-br from-blue-400 to-blue-600 p-2 sm:p-3 md:p-4 rounded-xl shadow-lg transition-transform duration-300 flex-shrink-0"
+                   [class.animate-pulse]="waterDrainageStatus?.isOn">
+                <i class="pi pi-refresh text-white text-lg sm:text-xl md:text-2xl"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold text-gray-800 mb-1">Hệ thống Thay Nước</h3>
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 rounded-full flex-shrink-0" 
+                       [class.bg-green-500]="waterDrainageStatus?.isOn"
+                       [class.bg-gray-400]="!waterDrainageStatus?.isOn"
+                       [class.animate-pulse]="waterDrainageStatus?.isOn"></div>
+                  <p class="text-xs sm:text-sm font-semibold truncate" 
+                     [class.text-green-600]="waterDrainageStatus?.isOn"
+                     [class.text-gray-500]="!waterDrainageStatus?.isOn">
+                    {{ waterDrainageStatus?.isOn ? 'Đang hoạt động' : 'Đã tắt' }}
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Switch Toggle -->
+            <div class="flex-1 flex items-center justify-center my-4 sm:my-5 md:my-6" *ngIf="waterDrainageStatus">
+              <div class="flex flex-col items-center gap-2 sm:gap-3">
+                <div (click)="toggleWaterDrainage($event)" class="switch-wrapper">
+                  <p-inputSwitch 
+                    [ngModel]="waterDrainageDisplayState"
+                    styleClass="scale-125 sm:scale-150"
+                  ></p-inputSwitch>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold" 
+                   [class.text-green-600]="waterDrainageDisplayState"
+                   [class.text-gray-500]="!waterDrainageDisplayState">
+                  {{ waterDrainageDisplayState ? 'BẬT' : 'TẮT' }}
+                </p>
+              </div>
+            </div>
+            
+            <div class="mt-auto p-2 sm:p-3 bg-white/60 rounded-lg backdrop-blur-sm" *ngIf="waterDrainageStatus && waterDrainageStatus.updatedAt">
+              <p class="text-xs text-gray-600 flex items-center gap-2">
+                <i class="pi pi-clock text-gray-400"></i>
+                <span class="truncate">Cập nhật: {{ formatDate(waterDrainageStatus.updatedAt) }}</span>
+              </p>
+            </div>
+          </div>
+  
+          <!-- Feeding Control - Enhanced -->
+          <div class="group bg-gradient-to-br from-white to-yellow-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 border-l-4 border-yellow-500 transform transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:border-yellow-600 flex flex-col sm:col-span-2 md:col-span-1">
+            <div class="flex items-center gap-2 sm:gap-3 md:gap-4 mb-3 sm:mb-4">
+              <div class="bg-gradient-to-br from-yellow-400 to-orange-500 p-2 sm:p-3 md:p-4 rounded-xl shadow-lg transition-transform duration-300 flex-shrink-0"
+                   [class.animate-pulse]="feedingSchedule?.isEnabled">
+                <i class="pi pi-send text-white text-lg sm:text-xl md:text-2xl"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-base sm:text-lg md:text-xl font-bold text-gray-800 mb-1">Cho Cá Ăn</h3>
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 rounded-full flex-shrink-0" 
+                       [class.bg-green-500]="feedingSchedule?.isEnabled"
+                       [class.bg-gray-400]="!feedingSchedule?.isEnabled"
+                       [class.animate-pulse]="feedingSchedule?.isEnabled"></div>
+                  <p class="text-xs sm:text-sm font-semibold truncate" 
+                     [class.text-green-600]="feedingSchedule?.isEnabled"
+                     [class.text-gray-500]="!feedingSchedule?.isEnabled">
+                    {{ feedingSchedule?.isEnabled ? 'Đang hoạt động' : 'Đã tắt' }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Countdown Timer - Always visible when scheduledDateTime exists -->
+            <div class="mb-3 sm:mb-4" *ngIf="feedingSchedule && feedingSchedule.scheduledDateTime">
+              <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl p-3 sm:p-4 border-2 border-yellow-300 shadow-md">
+                <div class="text-center">
+                  <!-- Counting down -->
+                  <div *ngIf="countdownStatus === 'counting'" class="space-y-1 sm:space-y-2">
+                    <div class="flex items-center justify-center gap-1 sm:gap-2 mb-1 sm:mb-2">
+                      <i class="pi pi-clock text-yellow-600 animate-pulse text-sm sm:text-base"></i>
+                      <h4 class="text-xs sm:text-sm font-bold text-gray-800">Đếm ngược đến lần cho ăn tiếp theo</h4>
+                    </div>
+                    <div class="text-xl sm:text-2xl md:text-3xl font-bold font-mono text-yellow-600 mb-1 sm:mb-2" 
+                         [class.animate-pulse]="countdownSeconds > 0 && countdownSeconds <= 60">
+                      {{ countdownTime }}
+                    </div>
+                    <p class="text-xs text-gray-600 font-semibold" *ngIf="feedingSchedule?.scheduledDateTime">
+                      <i class="pi pi-calendar text-gray-500 mr-1"></i>
+                      <span class="break-words">Thời gian đã đặt: {{ formatScheduledDateTime() }}</span>
+                    </p>
+                    <p class="text-xs text-orange-600 font-semibold mt-1" *ngIf="!feedingSchedule.isEnabled">
+                      <i class="pi pi-info-circle mr-1"></i>
+                      (Hệ thống đang tắt - Lịch đã được đặt)
+                    </p>
+                  </div>
+                  
+                  <!-- Time passed -->
+                  <div *ngIf="countdownStatus === 'passed'" class="space-y-1 sm:space-y-2">
+                    <div class="flex items-center justify-center gap-1 sm:gap-2 mb-1 sm:mb-2">
+                      <i class="pi pi-check-circle text-orange-600 text-sm sm:text-base"></i>
+                      <h4 class="text-xs sm:text-sm font-bold text-gray-800">Đã đến thời gian cho cá ăn</h4>
+                    </div>
+                    <p class="text-xs text-gray-600" *ngIf="feedingSchedule.isEnabled">
+                      Hệ thống sẽ tự tắt sau 10 giây
+                    </p>
+                    <p class="text-xs text-gray-600" *ngIf="!feedingSchedule.isEnabled">
+                      Không có event nào, mời bạn cho cá ăn thủ công hoặc lập lịch
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- No schedule message - Only show when there's no scheduledDateTime -->
+            <div class="mb-3 sm:mb-4" *ngIf="feedingSchedule && !feedingSchedule.scheduledDateTime">
+              <div class="bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-3 sm:p-4 border-2 border-gray-300 shadow-md">
+                <div class="text-center space-y-1 sm:space-y-2">
+                  <div class="flex items-center justify-center gap-1 sm:gap-2 mb-1 sm:mb-2">
+                    <i class="pi pi-info-circle text-gray-500 text-sm sm:text-base"></i>
+                    <h4 class="text-xs sm:text-sm font-bold text-gray-700">Chưa có lịch hẹn giờ</h4>
+                  </div>
+                  <p class="text-xs sm:text-sm font-semibold text-gray-600">Chưa đặt lịch cho cá ăn</p>
+                  <p class="text-xs text-gray-600">Vui lòng chọn khoảng thời gian để bắt đầu lịch hẹn giờ</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Switch Toggle -->
+            <div class="flex-1 flex items-center justify-center my-3 sm:my-4" *ngIf="feedingSchedule">
+              <div class="flex flex-col items-center gap-2 sm:gap-3">
+                <div (click)="toggleFeeding($event)" class="switch-wrapper">
+                  <p-inputSwitch 
+                    [ngModel]="feedingDisplayState"
+                    styleClass="scale-125 sm:scale-150"
+                  ></p-inputSwitch>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold" 
+                   [class.text-green-600]="feedingDisplayState"
+                   [class.text-gray-500]="!feedingDisplayState">
+                  {{ feedingDisplayState ? 'BẬT' : 'TẮT' }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Interval Dropdown -->
+            <div class="mb-2 sm:mb-3 feeding-interval-dropdown-wrapper">
+              <label class="block text-xs font-bold text-gray-700 mb-1 sm:mb-2">Khoảng thời gian cho cá ăn:</label>
+              <p-dropdown 
+                [(ngModel)]="feedingIntervalValue"
+                [options]="intervalOptions"
+                optionLabel="label"
+                optionValue="value"
+                (onChange)="onIntervalSelected()"
+                styleClass="w-full feeding-interval-dropdown"
+                [style]="{'border': '2px solid #fbbf24', 'border-radius': '0.5rem'}"
+                placeholder="Chọn khoảng thời gian"
+                [appendTo]="'body'"
+                [baseZIndex]="9999"
+              ></p-dropdown>
+            </div>
+
+            <!-- Info -->
+            <div class="mt-auto p-2 bg-white/60 rounded-lg backdrop-blur-sm text-xs text-gray-600" *ngIf="feedingSchedule">
+              <p *ngIf="feedingSchedule.lastFedAt" class="truncate">
+                <i class="pi pi-check-circle text-gray-400 mr-1"></i>
+                Lần cuối: {{ formatDate(feedingSchedule.lastFedAt) }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- Combined Chart with Enhanced Design -->
+    <div class="bg-gradient-to-br from-white to-blue-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 mb-4 sm:mb-6 md:mb-8 border border-gray-100">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-4">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="bg-gradient-to-br from-indigo-500 to-purple-500 p-2 sm:p-3 rounded-xl shadow-lg">
+            <i class="pi pi-chart-bar text-white text-lg sm:text-xl md:text-2xl"></i>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Biểu đồ Tổng hợp</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">Hiển thị giao của 3 chỉ số: Nhiệt độ, Mực nước và Chất lượng nước</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+          <label class="text-xs sm:text-sm font-semibold text-gray-700">Loại biểu đồ:</label>
+          <p-dropdown 
+            [options]="chartTypeOptions" 
+            [(ngModel)]="combinedChartType"
+            optionLabel="label"
+            optionValue="value"
+            (onChange)="onChartTypeChange('combined')"
+            styleClass="w-full sm:w-48 border-2 border-gray-200 rounded-lg"
+          ></p-dropdown>
+        </div>
+      </div>
+      <div class="flex flex-col lg:flex-row gap-4 sm:gap-5 md:gap-6">
+        <!-- Chart Container -->
+        <div class="flex-1 h-80 sm:h-80 md:h-96 bg-white rounded-xl p-3 sm:p-3 md:p-4 shadow-inner border border-gray-100 min-h-[320px]">
+        <canvas #combinedChart></canvas>
+        </div>
+        <!-- Current Values Panel -->
+        <div class="w-full lg:w-64 flex flex-col gap-3 sm:gap-4 flex-shrink-0">
+          <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-xl shadow-lg p-3 sm:p-4 border-l-4 border-red-500">
+            <div class="flex items-center gap-2 mb-1 sm:mb-2">
+              <div class="bg-red-500 p-1.5 sm:p-2 rounded-lg">
+                <i class="pi pi-sun text-white text-xs sm:text-sm"></i>
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-gray-700">Nhiệt độ</span>
+            </div>
+            <p class="text-xl sm:text-2xl md:text-3xl font-bold text-red-600">{{ currentTemperature | number:'1.2-2' }}°C</p>
+            <p class="text-xs text-gray-500 mt-1">Cập nhật mỗi 2s</p>
+          </div>
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl shadow-lg p-3 sm:p-4 border-l-4 border-blue-500">
+            <div class="flex items-center gap-2 mb-1 sm:mb-2">
+              <div class="bg-blue-500 p-1.5 sm:p-2 rounded-lg">
+                <i class="pi pi-chart-line text-white text-xs sm:text-sm"></i>
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-gray-700">Mực nước</span>
+            </div>
+            <p class="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600">{{ currentWaterLevel | number:'1.2-2' }} cm</p>
+            <p class="text-xs text-gray-500 mt-1">Cập nhật mỗi 2s</p>
+          </div>
+          <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl shadow-lg p-3 sm:p-4 border-l-4 border-green-500">
+            <div class="flex items-center gap-2 mb-1 sm:mb-2">
+              <div class="bg-green-500 p-1.5 sm:p-2 rounded-lg">
+                <i class="pi pi-check-circle text-white text-xs sm:text-sm"></i>
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-gray-700">Chất lượng nước</span>
+            </div>
+            <p class="text-xl sm:text-2xl md:text-3xl font-bold text-green-600">{{ currentWaterQuality | number:'1.2-2' }} ppm</p>
+            <p class="text-xs text-gray-500 mt-1">Cập nhật mỗi 2s</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Control Section - Enhanced Design -->
+
+    <!-- Charts Section with Enhanced Cards -->
+    <div class="space-y-4 sm:space-y-6 md:space-y-8">
+      <!-- Temperature Chart -->
+      <div class="bg-gradient-to-br from-white to-red-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 border border-gray-100 transform transition-all duration-300 hover:shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 sm:mb-4 gap-3 sm:gap-4">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="bg-gradient-to-br from-red-500 to-pink-500 p-2 sm:p-3 rounded-xl shadow-lg">
+              <i class="pi pi-sun text-white text-lg sm:text-xl md:text-2xl"></i>
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Biểu đồ Nhiệt độ</h2>
+              <p class="text-xs sm:text-sm text-gray-600">Theo dõi biến động nhiệt độ theo thời gian</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <label class="text-xs sm:text-sm font-semibold text-gray-700">Loại biểu đồ:</label>
+            <p-dropdown 
+              [options]="chartTypeOptions" 
+              [(ngModel)]="temperatureChartType"
+              optionLabel="label"
+              optionValue="value"
+              (onChange)="onChartTypeChange('temperature')"
+              styleClass="w-full sm:w-48 border-2 border-gray-200 rounded-lg"
+            ></p-dropdown>
+          </div>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-4 sm:gap-5 md:gap-6">
+          <!-- Chart Container -->
+          <div class="flex-1 h-80 sm:h-80 md:h-96 bg-white rounded-xl p-3 sm:p-3 md:p-4 shadow-inner border border-gray-100 min-h-[320px]">
+          <canvas #temperatureChart></canvas>
+          </div>
+          <!-- Current Value Panel -->
+          <div class="w-full lg:w-64 flex-shrink-0">
+            <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-xl shadow-lg p-4 sm:p-5 md:p-6 border-l-4 border-red-500 h-full flex flex-col justify-center">
+              <div class="flex items-center gap-2 mb-2 sm:mb-3">
+                <div class="bg-red-500 p-2 sm:p-3 rounded-lg">
+                  <i class="pi pi-sun text-white text-lg sm:text-xl"></i>
+                </div>
+                <span class="text-base sm:text-lg font-semibold text-gray-700">Nhiệt độ hiện tại</span>
+              </div>
+              <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-red-600 mb-1 sm:mb-2">{{ currentTemperature | number:'1.2-2' }}°C</p>
+              <p class="text-xs text-gray-500">Cập nhật mỗi 2 giây</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Level Chart -->
+      <div class="bg-gradient-to-br from-white to-blue-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 border border-gray-100 transform transition-all duration-300 hover:shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 sm:mb-4 gap-3 sm:gap-4">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="bg-gradient-to-br from-blue-500 to-cyan-500 p-2 sm:p-3 rounded-xl shadow-lg">
+              <i class="pi pi-chart-line text-white text-lg sm:text-xl md:text-2xl"></i>
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Biểu đồ Mực nước</h2>
+              <p class="text-xs sm:text-sm text-gray-600">Theo dõi mực nước trong bể cá</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <label class="text-xs sm:text-sm font-semibold text-gray-700">Loại biểu đồ:</label>
+            <p-dropdown 
+              [options]="chartTypeOptions" 
+              [(ngModel)]="waterLevelChartType"
+              optionLabel="label"
+              optionValue="value"
+              (onChange)="onChartTypeChange('waterLevel')"
+              styleClass="w-full sm:w-48 border-2 border-gray-200 rounded-lg"
+            ></p-dropdown>
+          </div>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-4 sm:gap-5 md:gap-6">
+          <!-- Chart Container -->
+          <div class="flex-1 h-80 sm:h-80 md:h-96 bg-white rounded-xl p-3 sm:p-3 md:p-4 shadow-inner border border-gray-100 min-h-[320px]">
+          <canvas #waterLevelChart></canvas>
+          </div>
+          <!-- Current Value Panel -->
+          <div class="w-full lg:w-64 flex-shrink-0">
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl shadow-lg p-4 sm:p-5 md:p-6 border-l-4 border-blue-500 h-full flex flex-col justify-center">
+              <div class="flex items-center gap-2 mb-2 sm:mb-3">
+                <div class="bg-blue-500 p-2 sm:p-3 rounded-lg">
+                  <i class="pi pi-chart-line text-white text-lg sm:text-xl"></i>
+                </div>
+                <span class="text-base sm:text-lg font-semibold text-gray-700">Mực nước hiện tại</span>
+              </div>
+              <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-600 mb-1 sm:mb-2">{{ currentWaterLevel | number:'1.2-2' }} cm</p>
+              <p class="text-xs text-gray-500">Cập nhật mỗi 2 giây</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Quality Chart -->
+      <div class="bg-gradient-to-br from-white to-green-50 rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-5 md:p-6 border border-gray-100 transform transition-all duration-300 hover:shadow-2xl">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-3 sm:mb-4 gap-3 sm:gap-4">
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="bg-gradient-to-br from-green-500 to-emerald-500 p-2 sm:p-3 rounded-xl shadow-lg">
+              <i class="pi pi-check-circle text-white text-lg sm:text-xl md:text-2xl"></i>
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Biểu đồ Chất lượng nước</h2>
+              <p class="text-xs sm:text-sm text-gray-600">Đánh giá chất lượng nước trong bể</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <label class="text-xs sm:text-sm font-semibold text-gray-700">Loại biểu đồ:</label>
+            <p-dropdown 
+              [options]="chartTypeOptions" 
+              [(ngModel)]="waterQualityChartType"
+              optionLabel="label"
+              optionValue="value"
+              (onChange)="onChartTypeChange('waterQuality')"
+              styleClass="w-full sm:w-48 border-2 border-gray-200 rounded-lg"
+            ></p-dropdown>
+          </div>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-4 sm:gap-5 md:gap-6">
+          <!-- Chart Container -->
+          <div class="flex-1 h-80 sm:h-80 md:h-96 bg-white rounded-xl p-3 sm:p-3 md:p-4 shadow-inner border border-gray-100 min-h-[320px]">
+          <canvas #waterQualityChart></canvas>
+          </div>
+          <!-- Current Value Panel -->
+          <div class="w-full lg:w-64 flex-shrink-0">
+            <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl shadow-lg p-4 sm:p-5 md:p-6 border-l-4 border-green-500 h-full flex flex-col justify-center">
+              <div class="flex items-center gap-2 mb-2 sm:mb-3">
+                <div class="bg-green-500 p-2 sm:p-3 rounded-lg">
+                  <i class="pi pi-check-circle text-white text-lg sm:text-xl"></i>
+                </div>
+                <span class="text-base sm:text-lg font-semibold text-gray-700">Chất lượng nước hiện tại</span>
+              </div>
+              <p class="text-2xl sm:text-3xl md:text-4xl font-bold text-green-600 mb-1 sm:mb-2">{{ currentWaterQuality | number:'1.2-2' }} ppm</p>
+              <p class="text-xs text-gray-500">Cập nhật mỗi 2 giây</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
